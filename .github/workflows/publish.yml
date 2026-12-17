@@ -1,0 +1,41 @@
+name: Veröffentlichen
+
+# Neue Versionen werden als Dateien in den Zweig "upload" gelegt
+# (je Version eine .json mit tag/title/notes/file + die Datei selbst).
+# Dieser Workflow macht daraus ein GitHub-Release.
+on:
+  push:
+    branches: [upload]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: upload
+
+      - name: Releases anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -e
+          shopt -s nullglob
+          for meta in upload/*.json; do
+            tag=$(jq -r .tag "$meta")
+            title=$(jq -r .title "$meta")
+            notes=$(jq -r .notes "$meta")
+            file="upload/$(jq -r .file "$meta")"
+            latest=$(jq -r '.latest // "false"' "$meta")
+            if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+              echo "$tag gibt es schon – übersprungen"
+              continue
+            fi
+            gh release create "$tag" "$file" --repo "$REPO" --target main --title "$title" --notes "$notes" --latest="$latest"
+            echo "Veröffentlicht: $tag"
+          done
