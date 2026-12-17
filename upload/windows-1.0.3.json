@@ -1,0 +1,7 @@
+{
+ "tag": "windows-1.0.3",
+ "title": "Windows 1.0.3",
+ "file": "UnDumpMyDcim.exe",
+ "latest": "false",
+ "notes": "UnDumpMyDcim für Windows 10/11 (64 Bit), Version 1.0.3. Keine Installation nötig – einfach starten.\n\nNeu: Das Programm sucht beim Start nach Updates und aktualisiert sich auf Wunsch selbst."
+}
