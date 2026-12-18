@@ -30,12 +30,12 @@ jobs:
             tag=$(jq -r .tag "$meta")
             title=$(jq -r .title "$meta")
             notes=$(jq -r .notes "$meta")
-            file="upload/$(jq -r .file "$meta")"
+            files=(); while IFS= read -r f; do files+=("upload/$f"); done < <(jq -r '(.files // [.file]) | .[]' "$meta")
             latest=$(jq -r '.latest // "false"' "$meta")
             if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
               echo "$tag gibt es schon – übersprungen"
               continue
             fi
-            gh release create "$tag" "$file" --repo "$REPO" --target main --title "$title" --notes "$notes" --latest="$latest"
+            gh release create "$tag" "${files[@]}" --repo "$REPO" --target main --title "$title" --notes "$notes" --latest="$latest"
             echo "Veröffentlicht: $tag"
           done

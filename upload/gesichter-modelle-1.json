@@ -1,0 +1,3 @@
+{"tag":"gesichter-modelle-1","title":"Gesichtserkennung – Modelle","latest":false,
+ "files":["yunet_2023mar.onnx","sface_2021dec.onnx","LICENSE_yunet.txt","LICENSE_sface.txt"],
+ "notes":"Modelle für die Gesichtserkennung in UnDumpMyDCIM (Windows und Android). Die Apps laden sie beim ersten Gebrauch selbst herunter und prüfen die Prüfsummen.\n\n- yunet_2023mar.onnx – Gesichter finden (YuNet, OpenCV Zoo, MIT-Lizenz)\n- sface_2021dec.onnx – Gesichtsmerkmale (SFace, OpenCV Zoo, Apache-2.0)\n\nUnverändert übernommen aus https://github.com/opencv/opencv_zoo"}
